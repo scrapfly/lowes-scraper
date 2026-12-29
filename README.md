@@ -9,7 +9,7 @@
 
 Call `scrape_store_locations` with a ZIP code to find nearby stores. For the catalog, search by keyword and pass product URLs to `scrape_products`.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-lowe) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/lowes-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-lowe) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/lowes-scraper.md)
 
 ## Choose a function
 
@@ -33,6 +33,86 @@ poetry run python run.py scrape_store_locations '{"zip_code": "ZIP_CODE"}'
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_store_locations`
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "store_number": {"type": "string"},
+      "name": {"type": ["string", "null"]},
+      "address": {"type": ["string", "null"]},
+      "city": {"type": ["string", "null"]},
+      "state": {"type": ["string", "null"]},
+      "zip_code": {"type": ["string", "null"]},
+      "phone": {"type": ["string", "null"]},
+      "distance": {"type": ["number", "null"]}
+    }
+  }
+}
+```
+
+<details>
+<summary><code>scrape_products</code> · product_id, item_number, model_id, url</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "product_id": {"type": ["string", "null"]},
+      "item_number": {"type": ["string", "null"]},
+      "model_id": {"type": ["string", "null"]},
+      "url": {"type": "string"},
+      "name": {"type": ["string", "null"]},
+      "brand": {"type": ["string", "null"]},
+      "price": {"type": ["number", "null"]},
+      "selling_price": {"type": ["number", "null"]},
+      "currency": {"type": ["string", "null"]},
+      "description": {"type": ["string", "null"]},
+      "specifications": {"type": "object"},
+      "images": {"type": "array", "items": {"type": "string"}},
+      "store_number": {"type": ["string", "null"]},
+      "zip_code": {"type": ["string", "null"]}
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><code>scrape_search</code> · product_id, item_number, model_id, url</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "product_id": {"type": "string"},
+      "item_number": {"type": ["string", "null"]},
+      "model_id": {"type": ["string", "null"]},
+      "url": {"type": ["string", "null"]},
+      "name": {"type": ["string", "null"]},
+      "brand": {"type": ["string", "null"]},
+      "price": {"type": ["number", "null"]},
+      "currency": {"type": ["string", "null"]},
+      "image": {"type": ["string", "null"]}
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
